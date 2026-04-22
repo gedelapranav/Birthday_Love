@@ -1,0 +1,308 @@
+:root {
+    --primary: #ff4d6d;
+    --secondary: #c9184a;
+    --bg-gradient: linear-gradient(135deg, #ffccd5, #ffb3c1, #ff8fa3);
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    color: #590d22;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+}
+
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+#progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+#love-level {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(255, 77, 109, 0.2);
+}
+
+.particle {
+    position: absolute;
+    bottom: -10vh;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.7;
+    font-size: 1.5rem;
+    filter: drop-shadow(0px 4px 6px rgba(255, 77, 109, 0.3));
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.parallax-bg {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 6s ease-in-out infinite;
+}
+
+.parallax-bg-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.parallax-bg-2 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.parallax-bg-3 {
+    bottom: 15%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    padding: 3rem;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 45px 0 rgba(255, 77, 109, 0.3);
+}
+
+.main-card h1 {
+    font-size: 4.5rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.6);
+    animation: pulseText 2s infinite;
+}
+
+@keyframes pulseText {
+    0%, 100% { text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.6); transform: scale(1); }
+    50% { text-shadow: 0px 0px 15px var(--primary); transform: scale(1.05); }
+}
+
+.main-card h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+.scroll-indicator {
+    margin-top: 3rem;
+    animation: bounce 2s infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-7px); }
+}
+
+.text-card {
+    text-align: left;
+    width: 90%;
+    max-width: 700px;
+}
+
+.text-card h2 {
+    font-size: 3.5rem;
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--primary);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.text-card h2:hover {
+    color: var(--primary);
+    transform: scale(1.05);
+    text-shadow: 0 0 15px var(--primary);
+}
+
+.text-card p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #4a091d;
+    text-align: justify;
+    transition: all 0.3s ease;
+}
+
+.text-card p:hover {
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+.right-align .glass-card {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.envelope-card {
+    text-align: center;
+}
+
+.interactive-heart {
+    font-size: 6rem;
+    cursor: pointer;
+    margin: 2rem 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0px 10px 15px rgba(201, 24, 74, 0.4));
+    user-select: none;
+}
+
+.interactive-heart:hover {
+    transform: scale(1.2);
+    animation: none;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.secret-message {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 1s ease-out;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-top: 1rem;
+    font-family: 'Dancing Script', cursive;
+    line-height: 1.5;
+}
+
+.secret-message.revealed {
+    max-height: 300px;
+    opacity: 1;
+    margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-card h1 { font-size: 3rem; }
+    .main-card h2 { font-size: 2rem; }
+    .text-card h2 { font-size: 2.5rem; }
+    .text-card p { font-size: 1.1rem; }
+    .glass-card { padding: 2rem; width: 95%; margin: 0 auto; }
+    .right-align .glass-card { margin: 0 auto; }
+    #love-level { display: none; } /* Hide on mobile for cleaner look */
+}
+
+/* Mouse Following Hearts */
+.mouse-heart {
+    position: fixed;
+    font-size: 2rem;
+    pointer-events: none;
+    z-index: 999;
+    transition: all 1s ease-out;
+    animation: heartFade 1s ease-out forwards;
+}
+
+@keyframes heartFade {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0) translateY(-50px); }
+}
